@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unmasking Hidden Colors: The Science of Paper Chromatography</title>
+    <style>
+        :root {
+            --primary: #3B82F6;
+            --primary-dark: #1D4ED8;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --text: #334155;
+            --text-light: #64748B;
+            --border: #E2E8F0;
+            --beaker-glass: rgba(226, 232, 240, 0.3);
+            
+            /* Minimal Accent Colors for Boxes */
+            --bg-fact: #EFF6FF;
+            --border-fact: #93C5FD;
+            --bg-lab: #FFF7ED;
+            --border-lab: #FDBA74;
+            --bg-quiz: #F0FDFA;
+            --border-quiz: #99F6E4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--light);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* MINIMALIST FIXED NAVIGATION BAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .nav-btn {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid transparent;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .nav-btn.active-profile {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* HEADER & HERO */
+        header {
+            background: radial-gradient(circle at 0% 0%, #1E293B, #0F172A);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), #8B5CF6);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            color: #94A3B8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* LAYOUT CONTAINERS */
+        .container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            scroll-margin-top: 80px;
+        }
+
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        /* TYPOGRAPHY */
+        h2 {
+            color: var(--dark);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--dark);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* CONTENT COMPONENT BOXES */
+        .callout-box {
+            background-color: var(--bg-fact);
+            border-left: 4px solid var(--primary);
+            border-top: 1px solid var(--border-fact);
+            border-right: 1px solid var(--border-fact);
+            border-bottom: 1px solid var(--border-fact);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .lab-box {
+            background-color: var(--bg-lab);
+            border-left: 4px solid #F97316;
+            border-top: 1px solid var(--border-lab);
+            border-right: 1px solid var(--border-lab);
+            border-bottom: 1px solid var(--border-lab);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-container {
+            background-color: var(--bg-quiz);
+            border-left: 4px solid var(--secondary);
+            border-top: 1px solid var(--border-quiz);
+            border-right: 1px solid var(--border-quiz);
+            border-bottom: 1px solid var(--border-quiz);
+        }
+
+        .auth-panel, .poll-panel, .comment-panel {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.25rem;
+        }
+
+        /* INTERACTIVE INTERFACE ELEMENTS */
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            margin: 0.5rem 0 1.25rem 0;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            background: white;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            outline: none;
+        }
+
+        button.action-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        
+        button.action-btn:hover {
+            background: #1E293B;
+        }
+        
+        button.action-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 3D APPARATUS LAB CANVAS */
+        .lab-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            perspective: 1000px;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .beaker-3d {
+            position: relative;
+            width: 130px;
+            height: 180px;
+            background: var(--beaker-glass);
+            border: 3px solid rgba(255,255,255,0.4);
+            border-top: none;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.1);
+            transform: rotateX(15deg);
+            transform-style: preserve-3d;
+        }
+
+        .beaker-3d::before {
+            content: '';
+            position: absolute;
+            top: -8px; left: -6px;
+            width: 136px; height: 12px;
+            border: 3px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            box-sizing: border-box;
+            background: rgba(30, 41, 59, 0.6);
+        }
+
+        .liquid-3d {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 30px;
+            background: rgba(14, 165, 233, 0.35);
+            border-radius: 0 0 13px 13px;
+        }
+
+        .paper-strip {
+            position: absolute;
+            top: 15px; left: 44px;
+            width: 36px; height: 140px;
+            background: #FFFFFF;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+            border-bottom: 1px solid #E2E8F0;
+            z-index: 2;
+        }
+
+        .origin-line {
+            position: absolute;
+            bottom: 25px; left: 0; width: 100%;
+            height: 1px; background: #94A3B8;
+        }
+
+        .spot {
+            position: absolute;
+            bottom: 25px; left: 14px;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #475569;
+            opacity: 1;
+            transition: bottom 3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s;
+        }
+
+        /* QUIZ & POLL INTERACTIVE BUTTONS */
+        .quiz-question {
+            font-weight: 600;
+            margin-top: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .quiz-options button, .poll-options button {
+            display: block;
+            width: 100%;
+            background: white;
+            border: 1px solid #CBD5E1;
+            padding: 0.75rem 1rem;
+            margin: 0.5rem 0;
+            text-align: left;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        
+        .quiz-options button:hover, .poll-options button:hover {
+            border-color: var(--primary);
+            background-color: var(--light);
+            transform: translateX(2px);
+        }
+        
+        .feedback {
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .correct { color: #065F46; background-color: #D1FAE5; }
+        .incorrect { color: #991B1B; background-color: #FEE2E2; }
+
+        .leaderboard-bar {
+            background: #E2E8F0;
+            border-radius: 6px;
+            margin: 0.75rem 0;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .leaderboard-fill {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 0.35rem 0.75rem;
+            text-align: right;
+            width: 0%;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: width 1.2s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* PERSISTENT COMMENTS DISPLAY */
+        .comment-list {
+            margin-top: 1rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        
+        .comment-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+            border: 1px solid var(--border);
+        }
+        
+        .comment-user {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .comment-text {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        /* INDUSTRIAL, MINIMAL 3D DEVELOPER CARD SECTOR */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            text-align: center;
+            padding: 5rem 2rem;
+            margin-top: 6rem;
+            border-top: 1px solid #1E293B;
+        }
+
+        .developer-section-container {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .profile-3d-card {
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            border: 1px solid #334155;
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 320px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transform: rotateX(5deg);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile-3d-card:hover {
+            transform: rotateX(0deg) scale(1.03);
+            box-shadow: 0 30px 50px rgba(59, 130, 246, 0.15);
+            border-color: #475569;
+        }
+
+        .profile-image-frame {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.25rem auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #3BB9E3;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            background: #1E293B;
+            transform: translateZ(20px);
+        }
+
+        .profile-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dev-credit {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            color: #FFFFFF;
+            transform: translateZ(15px);
+        }
+
+        .dev-role {
+            font-size: 0.85rem;
+            color: #3BB9E3;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+            margin-bottom: 0;
+        }
+
+        /* CORE STATUS TRACKERS */
+        #lab-status-readout {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#introduction" class="nav-btn">Introduction</a>
+        <a href="#methodology" class="nav-btn">Method & Principles</a>
+        <a href="#online-lab" class="nav-btn">3D Simulation</a>
+        <a href="#quiz" class="nav-btn">Quiz</a>
+        <a href="#industry-importance" class="nav-btn">Industry Value</a>
+        <a href="#comments-section" class="nav-btn">Discussion</a>
+        <a href="#developer-profile-target" class="nav-btn active-profile">Developer</a>
+    </nav>
+
+    <header>
+        <h1>Unmasking Hidden Colors</h1>
+        <p>A Comprehensive Technical Sheet on the Mechanics, Principles, and Industrial Applications of Paper Chromatography</p>
+    </header>
+
+    <div class="container">
+
+        <section id="login-section">
+            <h2>👤 System Registration Portal</h2>
+            <p>Please specify an operational alias credential below to log into the dashboard framework, unlock terminal responses, and participate in data entries.</p>
+            <div class="auth-panel">
+                <div id="login-form">
+                    <label for="username-input" style="font-weight: 600; font-size: 0.9rem;">Operational Core Username:</label>
+                    <input type="text" id="username-input" placeholder="e.g., Scientist_Alpha" required>
+                    <button class="action-btn" onclick="loginUser()">Establish Identity</button>
+                </div>
+                <div id="user-welcome" style="display: none; font-size: 1rem; font-weight: 600; color: var(--primary);"></div>
+            </div>
+        </section>
+
+        <section id="introduction">
+            <h2>1. Real-Life Application: Forensics & Crime Analysis</h2>
+            <p>Imagine a forensic investigator recovering a handwritten threatening note from a crime scene. To the untrained eye, the text is composed of static, ordinary black ink. However, to an analytical forensic scientist, that ink contains a highly specific chemical fingerprint unique to the manufacturer of the pen used.</p>
+            <p>Every commercial pen company utilizes a proprietary chemical formula containing a distinct blend of colorful base organic pigments and dye components to produce their dark inks. By implementing a targeted extraction and applying paper chromatography, investigators can separate these blended pigments cleanly on a molecular level, allowing them to verify and cross-reference a suspect's pen directly to the evidence.</p>
+        </section>
+
+        <section id="methodology">
+            <h2>2. Methodology & Chemical Separation Principles</h2>
+            <p>Paper chromatography is an analytical chemistry technique used to separate mixtures of chemical substances into their distinct individual components. The core process centers on a differential migration pattern across two separate interacting structural boundaries:</p>
+            
+            <ul>
+                <li><strong>The Stationary Phase:</strong> A stationary, fixed support layer. In this setup, it is composed of uniform cellulose fibers arranged inside specialized, highly porous filter paper sheets.</li>
+                <li><strong>The Mobile Phase:</strong> An active liquid solvent matrix (such as distilled H₂O, ethanol, or acetone) that moves across the stationary phase by overcoming gravity via capillary forces.</li>
+            </ul>
+
+            <h3>The Mechanics of Separation</h3>
+            <p>When an ink sample spot is exposed to the rising mobile phase, a chemical tug-of-war occurs. Separation is governed by two competing properties:</p>
+            <ol>
+                <li><strong>Solubility (Affinity for Mobile Phase):</strong> Components that possess a high affinity for the liquid solvent dissolve readily and migrate quickly toward the top of the paper sheet.</li>
+                <li><strong>Adsorption (Affinity for Stationary Phase):</strong> Components with high molecular adhesion or hydrogen-bonding capabilities with the paper cellulose fibers bind strongly and move slowly, staying near the base line.</li>
+            </ol>
+
+            <div class="callout-box">
+                <strong>💡 Fundamental Nomenclature Note:</strong><br>
+                The standard calculation used to quantify a compound's migration rate is called the <strong>Retention Factor ($R_f$) value</strong>. It is computed using the following equation:
+                <div style="text-align: center; margin: 0.75rem 0; font-weight: 600;">
+                    $R_f = \frac{\text{Distance traveled by the solute components}}{\text{Distance traveled by the solvent front}}$
+                </div>
+                Because the solvent front always travels further than the individual pigments, an $R_f$ value is consistently a decimal value between $0$ and $1$.
+            </div>
+        </section>
+
+        <section id="online-lab">
+            <h2>3. 🧪 Interactive 3D Capillary Separation Simulator</h2>
+            <p>Select an analytical mixture payload option from the menu list below, then trigger the 3D mechanism to view real-time vertical resolution dynamics inside the virtual apparatus matrix:</p>
+            
+            <div class="lab-box">
+                <label for="sample-select" style="font-weight: 600; font-size: 0.9rem;">Target Analysis Specimen Payload:</label>
+                <select id="sample-select">
+                    <option value="black">Standard Black Dye Extract (Constituents: Pink, Blue, Yellow)</option>
+                    <option value="green">Biological Foliage Extract (Constituents: Carotene, Chlorophyll A, Chlorophyll B)</option>
+                    <option value="brown">Synthetic Food Preservative Dye (Constituents: Red, Blue)</option>
+                </select>
+                <button class="action-btn" style="background-color: #EA580C;" onclick="run3DLab()">Run 3D Separation System</button>
+                
+                <div class="lab-stage">
+                    <div class="beaker-3d">
+                        <div class="liquid-3d"></div>
+                        <div class="paper-strip">
+                            <div class="origin-line"></div>
+                            <div id="spot-1" class="spot"></div>
+                            <div id="spot-2" class="spot"></div>
+                            <div id="spot-3" class="spot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="lab-status-readout">Apparatus Subsystem Status: Stationary / Idle.</div>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz-container">
+            <h2>4. Conceptual Self-Assessment Module</h2>
+            <p>Evaluate your retention of the technical principles governing chromatography separations:</p>
+
+            <div class="quiz-question">Q1: What structural entity constitutes the stationary phase in standard paper chromatography?</div>
+            <div class="quiz-options">
+                <button onclick="checkAnswer(1, 'wrong', this)">A) The upwardly crawling organic solvent liquid pool</button>
+                <button onclick="checkAnswer(1, 'correct', this)">B) The structural cellulose fiber matrix of the paper sheet</button>
+            </div>
+            <div id="feedback-1" class="feedback"></div>
+
+            <div class="quiz-question">Q2: If an analyzed chemical pigment yields an $R_f$ value close to 0.90, what does this indicate?</div>
+            <div class="quiz-options">
+                <button onclick="checkAnswer(2, 'correct', this)">A) The component exhibits exceptional solubility in the mobile phase fluid</button>
+                <button onclick="checkAnswer(2, 'wrong', this)">B) The component exhibits an intense physical adsorption to the paper grid</button>
+            </div>
+            <div id="feedback-2" class="feedback"></div>
+
+            <div class="quiz-question">Q3: Why must the origin pencil mark line be elevated entirely above the solvent pool?</div>
+            <div class="quiz-options">
+                <button onclick="checkAnswer(3, 'wrong', this)">A) To avoid structural decomposition of the paper base</button>
+                <button onclick="checkAnswer(3, 'correct', this)">B) To prevent the target sample from washing out and dissolving completely into the bulk solvent container</button>
+            </div>
+            <div id="feedback-3" class="feedback"></div>
+        </section>
+
+        <section id="industry-importance">
+            <h2>5. Strategic Value, Scope, & Industrial Importance</h2>
+            <p>Beyond elementary science demonstrations, specialized chromatographic partitioning plays an indispensable role in maintaining consumer health, safety, and operational standards across large-scale commercial pipelines:</p>
+            
+            <h3>Core Industrial Application Spheres</h3>
+            <ul>
+                <li><strong>Pharmaceutical & Medical Diagnostics:</strong> Used extensively to monitor sample purities, isolate synthesized active pharmaceutical ingredients (APIs), and detect traces of metabolites or foreign chemicals inside blood streams.</li>
+                <li><strong>Food & Beverage Quality Control:</strong> Deployed by regulatory agencies to isolate and cross-verify nutritional contents, detect illegal synthetic dyes, and monitor global consumer goods for unintended pesticide contamination traces.</li>
+                <li><strong>Environmental Hazard Screening:</strong> Used to systematically filter and identify chemical pollutants, carcinogens, or wastewater runoff components inside public drinking water reservoirs.</li>
+            </ul>
+        </section>
+
+        <section id="poll-section">
+            <h2>6. Community Preference Telemetry</h2>
+            <p>In your perspective, which industrial implementation vectors should receive priority funding allocations?</p>
+            <div class="poll-panel">
+                <div id="poll-options-div" class="poll-options">
+                    <button onclick="submitVote('Forensics')">A) Forensic Lab Verification and Criminal Countermeasures</button>
+                    <button onclick="submitVote('Food')">B) Global Consumer Food Safety Inspection Systems</button>
+                    <button onclick="submitVote('Environment')">C) Municipal Drinking Water Contaminant Screening Projects</button>
+                </div>
+                
+                <h3 id="leaderboard-title" style="display:none; margin-top:0;">Aggregated System Teleboard Distribution</h3>
+                <div id="bar-Forensics" class="leaderboard-bar"><div class="leaderboard-fill" style="width: 42%;">Forensics Matrix - 42%</div></div>
+                <div id="bar-Food" class="leaderboard-bar"><div class="leaderboard-fill" style="width: 38%;">Consumer Purity - 38%</div></div>
+                <div id="bar-Environment" class="leaderboard-bar"><div class="leaderboard-fill" style="width: 20%;">Ecological Health - 20%</div></div>
+            </div>
+        </section>
+
+        <section id="comments-section">
+            <h2>7. Operational Discussion Log Board</h2>
+            <p>Post observation reports, laboratory notes, or conceptual inquiries below. Your data logs remain saved locally on refresh.</p>
+            <div class="comment-panel">
+                <div id="comment-block-locked" style="font-weight: 600; color: #DC2626;">⚠️ Access Denied: You must register a username identity in the System Registration Portal above to comment.</div>
+                <div id="comment-block-active" style="display:none;">
+                    <label for="comment-text" style="font-weight: 600; font-size: 0.9rem;">Write Comment Log Entry:</label>
+                    <textarea id="comment-text" rows="3" placeholder="Type observation entry here..."></textarea>
+                    <button class="action-btn" onclick="postComment()">Commit Log Entry</button>
+                </div>
+                
+                <div class="comment-list" id="comment-list-box">
+                    </div>
+            </div>
+        </section>
+
+        <section id="references">
+            <h2>8. Bibliography & Scholarly Sources</h2>
+            <ul style="font-size: 0.9rem; list-style-type: square; color: var(--text-light); padding-left: 1.25rem;">
+                <li>Considine, G. D. (2005). <em>Van Nostrand's Encyclopedia of Chemistry</em>. Wiley-Interscience.</li>
+                <li>Skoog, D. A., West, D. M., & Holler, F. J. (2020). <em>Fundamentals of Analytical Chemistry</em>. Cengage Learning.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <div id="developer-profile-target" style="scroll-margin-top: 120px;"></div>
+        <div class="developer-section-container">
+            <div class="profile-3d-card">
+                <div class="profile-image-frame">
+                    <img src="https://picsum.photos/150" alt="Developer Santhosh Profile Photo">
+                </div>
+                <div class="dev-credit">Santhosh</div>
+                <div class="dev-role">Lead System Developer</div>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.85rem; color: #475569;">&copy; 2026 Paper Chromatography Educational Project. All system telemetry logs operational.</p>
+    </footer>
+
+    <script>
+        let currentActiveUser = "";
+
+        // Read Local Storage directly upon initial DOM build
+        window.onload = function() {
+            loadComments();
+        };
+
+        function loginUser() {
+            const usernameInput = document.getElementById('username-input').value.trim();
+            if(usernameInput === "") {
+                alert("Please provide a valid, non-empty alias profile credential!");
+                return;
+            }
+            currentActiveUser = usernameInput;
+            document.getElementById('login-form').style.display = "none";
+            
+            const welcomeDiv = document.getElementById('user-welcome');
+            welcomeDiv.innerText = `✓ Authenticated User ID Node: ${currentActiveUser}`;
+            welcomeDiv.style.display = "block";
+            
+            document.getElementById('comment-block-locked').style.display = "none";
+            document.getElementById('comment-block-active').style.display = "block";
+        }
+
+        // Real-time 3D Phase Run Mechanism 
+        function run3DLab() {
+            const target = document.getElementById('sample-select').value;
+            const readout = document.getElementById('lab-status-readout');
+            
+            const s1 = document.getElementById('spot-1');
+            const s2 = document.getElementById('spot-2');
+            const s3 = document.getElementById('spot-3');
+
+            readout.innerHTML = "🧬 <em>Capillary matrix running... Liquid mobile solvent ascending cellulose phase plane...</em>";
+            s1.style.bottom = "25px"; s1.style.opacity = "1";
+            s2.style.bottom = "25px"; s2.style.opacity = "0";
+            s3.style.bottom = "25px"; s3.style.opacity = "0";
+
+            setTimeout(() => {
+                if(target === "black") {
+                    readout.innerHTML = "📊 Resolution Complete. Result: Identified distinct constituent dyes (Pink, Blue, Yellow).";
+                    s1.style.background = "#EC4899"; s1.style.bottom = "105px"; 
+                    s2.style.background = "#3B82F6"; s2.style.bottom = "75px";  s2.style.opacity = "1"; 
+                    s3.style.background = "#EAB308"; s3.style.bottom = "45px";  s3.style.opacity = "1"; 
+                } else if(target === "green") {
+                    readout.innerHTML = "📊 Resolution Complete. Result: Structural Plant matrix isolated into pure Carotene and Chlorophyll variants.";
+                    s1.style.background = "#F97316"; s1.style.bottom = "120px"; 
+                    s2.style.background = "#10B981"; s2.style.bottom = "85px";  s2.style.opacity = "1"; 
+                    s3.style.background = "#047857"; s3.style.bottom = "55px";  s3.style.opacity = "1"; 
+                } else {
+                    readout.innerHTML = "📊 Resolution Complete. Result: Industrial mix safely resolved into constituent Red & Blue food dye segments.";
+                    s1.style.background = "#EF4444"; s1.style.bottom = "100px"; 
+                    s2.style.background = "#2563EB"; s2.style.bottom = "50px";  s2.style.opacity = "1"; 
+                }
+            }, 1200);
+        }
+
+        function checkAnswer(qNum, status, element) {
+            const feedbackDiv = document.getElementById(`feedback-${qNum}`);
+            element.parentElement.querySelectorAll('button').forEach(b => b.style.background = "white");
+
+            if (status === 'correct') {
+                element.style.background = "#A7F3D0";
+                feedbackDiv.innerHTML = "✓ Correct! Brilliant parsing of molecular metrics.";
+                feedbackDiv.className = "feedback correct";
+            } else {
+                element.style.background = "#FEE2E2";
+                feedbackDiv.innerHTML = "✗ Incorrect configuration. Evaluate phase polarity rules and try again.";
+                feedbackDiv.className = "feedback incorrect";
+            }
+            feedbackDiv.style.display = "block";
+        }
+
+        function submitVote(choice) {
+            document.getElementById('poll-options-div').style.display = "none";
+            document.getElementById('leaderboard-title').style.display = "block";
+            document.querySelectorAll('.leaderboard-bar').forEach(b => b.style.display = "block");
+            alert("Telemetry parameter captured safely by dashboard framework!");
+        }
+
+        // LocalStorage Retention Logic Core
+        function postComment() {
+            const box = document.getElementById('comment-text');
+            const txt = box.value.trim();
+            if(txt === "") return;
+
+            let dataObj = { user: currentActiveUser, text: txt };
+            let comments = JSON.parse(localStorage.getItem('chromatographyComments_v3')) || [];
+            comments.unshift(dataObj);
+            
+            localStorage.setItem('chromatographyComments_v3', JSON.stringify(comments));
+            displayComments(comments);
+            box.value = "";
+        }
+
+        function loadComments() {
+            let defaults = [{user: "Professor_Oak", text: "Outstanding academic layout sheet! This clear mapping of stationary and mobile phases is excellent for student retention."}];
+            let saved = JSON.parse(localStorage.getItem('chromatographyComments_v3'));
+            if(!saved) {
+                localStorage.setItem('chromatographyComments_v3', JSON.stringify(defaults));
+                saved = defaults;
+            }
+            displayComments(saved);
+        }
+
+        function displayComments(arr) {
+            const container = document.getElementById('comment-list-box');
+            container.innerHTML = "";
+            arr.forEach(c => {
+                const item = document.createElement('div');
+                item.className = "comment-item";
+                item.innerHTML = `<div class="comment-user">👤 ${c.user}</div><div class="comment-text">${c.text}</div>`;
+                container.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>
